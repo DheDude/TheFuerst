@@ -1,0 +1,122 @@
+# THE FÜRST – Visueller App-Prototyp (Clickdummy)
+
+## Aufgabe
+Baue einen vollständig klickbaren, visuellen Prototyp einer mobilen App im Hochformat (Mobile-first, Viewport ~390×844 px). Umsetzung in React + TailwindCSS, lauffähig als Web-App im Browser, Architektur so, dass eine spätere Portierung nach React Native realistisch bleibt (komponentenbasiert, klare Trennung von UI und State).
+
+Der Prototyp dient ausschließlich dazu, **Look & Feel, Navigation und User-Flow** zu validieren. Geschäftslogik (Auslosung, echte Zahlungen, Code-Generierung, Backend) wird nicht implementiert — alle entsprechenden Aktionen sind reine Clickdummies mit hartkodierten Beispielzuständen.
+
+## Marke
+
+**Name:** The fürst  
+**Logo:** Platzhalter (z. B. Wortmarke „The fürst" in Display-Serif oder schlichtes Monogramm „TF" — bitte einen sauberen Platzhalter setzen, nicht generieren)  
+**Tonalität:** Reduziert, selbstbewusst, leicht editorial. Anleihen an Drop-Culture (SNKRS, CONFIRMED, Highsnobiety), aber zurückhaltender und premium-orientierter. Keine Emojis im UI-Text.  
+**Sprache:** Deutsch durchgängig.
+
+## Corporate Identity – Farben
+
+- **Primary Dark** `#4C142B` (alle dunklen Flächen, Headlines auf Hell, Buttons, Navigation)
+- **Accent** `#EE0705` (CTAs, aktive Zustände, Countdown, Preis-Highlight, Drop-Indikatoren)
+- **Base** `#FFFFFF` (Hintergrund, Cards auf Dark)
+- Erlaubte neutrale Graustufen für sekundäre Texte und Trenner: `#F5F2F3`, `#E5E0E2`, `#8A7A80`. Sonst keine zusätzlichen Farben.
+
+## Typografie (Vorschlag, gerne anpassen)
+- Display: eine moderne Serif (z. B. „Instrument Serif" oder „Fraunces") für Hero-Texte und Drop-Titel
+- UI/Body: Sans-Serif (z. B. „Inter" oder „Geist")
+- Strenge Hierarchie, großzügiger Weißraum, klare Zahlen-Treatments (Preise, Countdown).
+
+## Konzept (Kontext für die UI-Logik)
+
+The fürst betreibt drei Retail-Standorte: **Düsseldorf, Magdeburg, München**. Verkauft werden limitierte Pieces.
+
+**Wochentag (Mo–Fr):** Wer in der App registriert ist, kann ohne Buchung in den Laden. Die App zeigt dann einen persönlichen Einlass-Pass (QR + Name).
+
+**Drop-Wochenende (jeden Samstag):** Es gibt einen Restock mit neuen Pieces. Der Zugang ist limitiert — Tickets werden über ein Bewerbungs- und Auslosungsverfahren vergeben. Dynamisches Pricing nach Bewerbungszeitfenster:
+
+| Bewerbungsslot   | Gebühr |
+|------------------|--------|
+| 09:00 – 10:00    | 25 €   |
+| 10:00 – 11:00    | 10 €   |
+| 11:00 – 13:00    | 5 €    |
+
+Um 13:30 Uhr werden aus allen Bewerbungen die Gewinner gezogen (Annahme: 30 Tickets pro Standort, im Prototyp konfigurierbar). Gewinner erhalten in der App einen Einlasscode (QR + 6-stellig alphanumerisch, z. B. `F7K2-9X`), den sie am Drop-Tag im Laden vorzeigen.
+
+## Screen-Inventar
+
+Bitte alle folgenden Screens umsetzen und navigierbar verlinken:
+
+**Onboarding & Account**
+1. Splash / Launch (Wortmarke auf `#4C142B`, kurzer Fade)
+2. Onboarding (3 Slides: „Wochentags reinlaufen" / „Drops bewerben" / „Pieces sichern")
+3. Registrierung (Mail + Name + Geburtsdatum, Clickdummy)
+4. Login (Clickdummy, „Anmelden" führt direkt in den Home-State)
+
+**Hauptnavigation (Bottom-Tab, 4 Einträge)**
+- Home · Drops · Pass · Profil
+
+**Home**
+5. Home – zeigt: Begrüßung mit Vornamen, Standortwahl-Pill (umschaltbar zwischen Düsseldorf, Magdeburg, München), Karte „Nächster Drop" mit Countdown, Karte „Dein Wochentags-Pass", Editorial-Teaser-Cards für aktuelle/kommende Pieces (Platzhalterbilder).
+
+**Drops**
+6. Drops-Übersicht (Liste/Stack: kommende Drops nach Standort, Statusbadges „Bewerbung offen ab Sa 09:00", „Live", „Ausgelost", „Vergangen")
+7. Drop-Detail – Hero mit Drop-Datum/Standort, Beschreibung, Pieces-Vorschau (Grid mit Platzhaltern), Slot-Auswahl mit den drei Zeitfenstern und jeweiligem Preis, primärer CTA „Jetzt bewerben"
+8. Bewerbungs-Flow Schritt 1 – Slot bestätigen, Stückzahl/Begleitung optional (max 1 Begleitung anzeigbar als Toggle)
+9. Bewerbungs-Flow Schritt 2 – Zahlungsübersicht, Zahlungsmittel-Auswahl (Apple Pay / Google Pay / Karte – alles Clickdummy), AGB-Check
+10. Bewerbungs-Flow Schritt 3 – Bestätigung („Bewerbung eingegangen"), animierte Erfolgs-Tick, Rückkehr-CTA
+11. Drop-Status „Wartend auf Auslosung" – Countdown bis 13:30, Hinweistext, Liste aller eigenen Bewerbungen
+12. Auslosungsergebnis – Gewonnen (Hero mit Code, QR, Drop-Daten, Adresse, Karte des Standorts, Hinweis „Code im Laden vorzeigen")
+13. Auslosungsergebnis – Nicht gewonnen (Hinweis Guthaben gutgeschrieben, CTA „Nächsten Drop ansehen")
+
+**Pass**
+14. Wochentags-Pass – großflächig, dunkel, QR + Name + „Gültig Mo–Fr im Laden vorzeigen", Standortwechsel oben
+
+**Profil**
+15. Profil-Übersicht – Avatar-Initialen, Mitglied seit, Statistiken (Drops besucht, gewonnene Tickets, Guthaben), Menüeinträge
+16. Bewerbungshistorie (Liste: Drop, Slot, Gebühr, Ergebnis)
+17. Guthaben & Zahlungen (Clickdummy-Liste)
+18. Einstellungen (Push, Sprache, Standort-Default, Logout)
+19. Benachrichtigungs-Center (Liste mit Drop-Erinnerungen, Auslosungsergebnissen, Restock-Teasern)
+
+## Zentrale User-Flows (alle navigierbar)
+
+**Flow A — Wochentags-Einlass:** Login → Home → „Pass öffnen" → Pass-Screen mit QR.
+
+**Flow B — Drop-Bewerbung mit Gewinn:** Home → Drops → Drop-Detail → Slot wählen (z. B. 10:00–11:00 / 10 €) → Bewerbung Schritt 1–3 → Status „Wartend" → (per Demo-Button „Auslosung simulieren – Gewinn") → Ergebnis Gewonnen → Code-Screen.
+
+**Flow C — Drop-Bewerbung mit Niete:** Wie B, aber Demo-Button „Auslosung simulieren – Niete" → Ergebnis nicht gewonnen → Guthaben.
+
+**Demo-Steuerung:** Im Profil oder als kleiner unauffälliger „Demo"-Schalter (Long-Press auf Logo, oder Eintrag in Einstellungen → „Prototyp-Steuerung") sollen sich die Zustände manuell umschalten lassen: `Bewerbung offen / Wartend / Gewonnen / Verloren`. Das ist die einzige zugelassene „Logik" — alles andere ist statisch.
+
+## Beispieldaten (bitte verwenden)
+
+- Drei Standorte mit fiktiven Adressen:  
+  Düsseldorf – Flinger Str. 12 · Magdeburg – Breiter Weg 88 · München – Hohenzollernstr. 4
+- Drei kommende Drops:  
+  „Drop 014 – Velvet Hour" (Düsseldorf, Sa 17.05.) · „Drop 014 – Velvet Hour" (München, Sa 17.05.) · „Drop 015 – Iron Bloom" (Magdeburg, Sa 24.05.)
+- Beispiel-Pieces als Platzhalter-Cards mit Namen wie „Crest Hoodie", „Sigil Tee", „Court Jacket", „Regalia Cap" — Bilder als neutrale Platzhalter (Solid `#4C142B` mit Piece-Name und Preis).
+- Demo-User: Vorname „Felix", Mitglied seit März 2026, Guthaben 10 €.
+- Beispiel-Gewinner-Code: `F7K2-9X` mit zugehörigem QR.
+
+## Interaktion & Microdetails
+
+- Sanfte Page-Transitions (slide / fade), keine spielerischen Animationen
+- Bottom-Tab-Bar bleibt durchgehend sichtbar (außer in Onboarding und Bewerbungs-Flow)
+- Countdown auf Home und Drop-Detail aktualisiert sich live (`setInterval`)
+- Haptik-Hinweise visuell andeuten (kleine Scale-Effekte auf Buttons)
+- Zustände `loading`, `success`, `error` für die Clickdummy-Aktionen jeweils kurz visualisieren (max. 800 ms), bevor in den Folgescreen gewechselt wird
+- QR-Codes dürfen statische SVG-Platzhalter sein (echte QR-Generierung nicht nötig)
+
+## Was explizit NICHT gebaut wird
+
+- Keine echte Authentifizierung, kein Backend, kein Persistenzlayer (außer optional `localStorage` für den Demo-Schalter)
+- Keine echten Zahlungen, keine echten Codes, keine echte Auslosung
+- Keine E-Mail-/Push-Versendung
+- Keine Admin-/Operator-Sicht
+- Kein Mehrsprachen-Support
+
+## Output
+
+- Lauffähige React-App (Vite oder vergleichbar), sauber komponentisiert (`Screen`-Komponenten, `Layout`, `Navigation`, `DemoStateProvider`)
+- Tailwind-Konfiguration mit den drei CI-Farben als Theme-Tokens (`primary`, `accent`, `base`)
+- Alle 19 Screens umgesetzt und über die definierten Flows erreichbar
+- Saubere, leere Files dort, wo später echtes Backend andockt (kommentiert: `// TODO: API integration`)
+- Kurze README mit Hinweis, wie Demo-Steuerung funktioniert
