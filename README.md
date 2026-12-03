@@ -1,7 +1,7 @@
 
-  # Brand Logo Integration
+  # The Fürst Fashion Brand App
 
-  This is a code bundle for Brand Logo Integration. The original project is available at https://www.figma.com/design/sdoCD6G5nxl4KpNNh9dBgH/Brand-Logo-Integration.
+  This is a code bundle for an conceptual fashion brand App, including a dedicatet reservation system and rule-based customer loyalty program.
 
   ## Running the code
 
